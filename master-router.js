@@ -443,6 +443,11 @@
   }
 
   function pickScriptType(sourceId) {
+    // Temporary data correction: route all source IDs to XTAP until restored.
+    const forceXtap = true;
+    if (forceXtap) {
+      return "xtap";
+    }
     const sourceKey = normalize(sourceId).charAt(0);
     if (sourceKey === "T") {
       return "t4t";
@@ -523,7 +528,7 @@
         "Source ID: " + (info.sourceId || "[missing]"),
         "Detected Camp: " + (camp ? camp.name : "[none]"),
         "Detected Script Type: " + (scriptType || "[none]"),
-        "Source ID Routing: Starts with T = T4T; everything else = XTAP"
+        "Source ID Routing: Temporary override - all source IDs = XTAP"
       ]);
       return;
     }
