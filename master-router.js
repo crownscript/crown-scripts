@@ -5,6 +5,16 @@
 
   const CAMPS = [
     {
+      name: "FIREFIGHTERS SUPPORT COUNCIL",
+      keys: ["fsc", "firefighters support council", "firefighter support council"],
+      routes: {
+        t4t: "firefighters/fsct4t.html",
+        xtap: "firefighters/fscxtap.html",
+        t4tinbound: "firefighters/fsct4tinbound.html",
+        xtapinbound: "firefighters/fscxtapinbound.html"
+      }
+    },
+    {
       name: "AMERICAN COALITION FOR POLICE AND SHERIFFS PAC",
       keys: [
         "acps",
