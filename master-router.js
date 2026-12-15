@@ -427,6 +427,7 @@
     return {
       params,
       customerName: getCustomerName(params),
+      campaignId: cleanVicidialValue(params.get("campaign_id")) || cleanVicidialValue(params.get("campaign")),
       listDescription: params.get("list_description") || "",
       sourceId: params.get("source_id") || ""
     };
@@ -442,7 +443,11 @@
     ].filter(Boolean).join(" ");
   }
 
-  function pickScriptType(sourceId) {
+  function pickScriptType(sourceId, campaignId) {
+    // Temporary exception for campaign 30001; remove after the data is corrected.
+    if (campaignId === "30001") {
+      return "xtap";
+    }
     const sourceKey = normalize(sourceId).charAt(0);
     if (sourceKey === "T") {
       return "t4t";
@@ -510,7 +515,7 @@
   function run() {
     const info = getParams();
     const campText = routeText(info.params, info.listDescription);
-    const scriptType = pickScriptType(info.sourceId);
+    const scriptType = pickScriptType(info.sourceId, info.campaignId);
     const camp = pickCamp(campText);
     const variant = MODE === "inbound" ? scriptType + "inbound" : scriptType;
     const route = camp && camp.routes ? camp.routes[variant] : "";
@@ -519,11 +524,12 @@
       showError("Could not detect the correct script.", [
         "Mode: " + MODE,
         "Customer Name: " + (info.customerName || "NONE"),
+        "Campaign ID: " + (info.campaignId || "[missing]"),
         "List Description: " + (info.listDescription || "[missing]"),
         "Source ID: " + (info.sourceId || "[missing]"),
         "Detected Camp: " + (camp ? camp.name : "[none]"),
         "Detected Script Type: " + (scriptType || "[none]"),
-        "Source ID Routing: Starts with T = T4T; everything else = XTAP"
+        "Source ID Routing: Campaign 30001 = XTAP; otherwise starts with T = T4T; everything else = XTAP"
       ]);
       return;
     }
